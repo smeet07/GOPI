@@ -9,9 +9,9 @@ import (
 func main(){
 	log.SetReportCaller(true)
 	var r *chi.Mux=chi.NewRouter()
-	handler.Handler(r)
+	handlers.Handler(r)
 	fmt.Println("Starting Go API service")
-	err:=http.ListenAndServce("localhost:8000",r)
+	err:=http.ListenAndServe("localhost:8000",r)
 	if err!=nil{
 		log.Error(err)
 	}
